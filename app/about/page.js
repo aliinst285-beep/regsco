@@ -1,0 +1,4 @@
+import {why} from '../../lib/data';
+export default function P(){return(<main><section className="phead"><p className="crumb">Home / About</p><h1>About REGSCO</h1><p className="sub">Since 1998 REGSCO has supplied earthing, lightning protection and HV/MV substation fittings to Egypt&apos;s power grid, from our factory in 10th of Ramadan City and head office in Downtown Cairo.</p></section>
+<section className="sec"><div className="grid3">{[["1998","Established"],["100+","HV substations supplied"],["1000+","Purchase orders delivered"]].map(([a,b])=><div className="card" key={b}><h2 style={{color:'#12a0a8'}}>{a}</h2><p>{b}</p></div>)}</div></section>
+<section className="sec alt"><p className="eyebrow">WHY REGSCO</p><h2>How we work</h2><div className="grid4">{why.map(([t,d],i)=><div className="card" key={t}><span className="num">0{i+1}</span><h3>{t}</h3><p>{d}</p></div>)}</div></section></main>)}
