@@ -1,2 +1,3 @@
 const isProd = process.env.NODE_ENV === 'production';
-module.exports = { output: 'export', basePath: isProd ? '/regsco' : '', images: { unoptimized: true }, trailingSlash: true };
+const base = isProd ? '/regsco' : '';
+module.exports = { output: 'export', basePath: base, images: { unoptimized: true }, trailingSlash: true, env: { NEXT_PUBLIC_BASE: base } };
