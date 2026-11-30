@@ -86,3 +86,29 @@ footer{padding:56px max(24px,calc((100vw - 1240px)/2));background:#082a33}footer
  .row .btn.sm{flex:1 1 auto}
 }
 @media(max-width:380px){.stats{grid-template-columns:1fr}}
+
+/* ===== v3: art, forms, animations ===== */
+.ph .art{position:relative;z-index:1;width:100%;height:100%;display:block}
+.ph{transition:transform .3s}.pcard:hover .ph{transform:scale(1.02)}
+.ph::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(110deg,transparent 35%,#ffffff2e 50%,transparent 65%);transform:translateX(-100%);transition:transform .8s}.pcard:hover .ph::before,.card:hover .ph::before{transform:translateX(100%)}
+.pcard .art,.card .art{transition:transform .35s}.pcard:hover .art,.card:hover .art{transform:scale(1.08) rotate(-2deg)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.chip{font:inherit;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;border:1px solid #cfe2e7;background:#fff;color:var(--dark);cursor:pointer;transition:all .15s}.chip:hover{border-color:var(--teal)}.chip.on{background:var(--dark);border-color:var(--dark);color:#fff}
+.cgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:start;padding-top:40px}.cgrid .form{margin-top:0;max-width:none}.cinfo p{margin:14px 0 0}.hint{font-size:13px;color:#5b7780;margin:4px 0 0}.btn.ghost{background:#fff}
+.form button.btn{width:100%;font-family:inherit}
+aside a{transition:background .15s,color .15s}aside a:hover{color:var(--teal)}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes flow{to{stroke-dashoffset:-60}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.hero .eyebrow,.hero h1,.hero .lead,.hero .row{animation:up .7s both}.hero h1{animation-delay:.1s}.hero .lead{animation-delay:.2s}.hero .row{animation-delay:.3s}
+.hero .pylon{animation:up .9s .2s both}.badge{animation:bob 4.5s ease-in-out infinite}
+.pylon g[stroke="#f7941d"] path{stroke-dasharray:6 8;animation:flow 2.2s linear infinite}.pylon g[fill="#f7941d"] circle{animation:pulse 2.4s ease-in-out infinite}
+.phead h1,.phead .crumb,.phead .sub{animation:up .6s both}.phead h1{animation-delay:.08s}.phead .sub{animation-delay:.16s}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease,box-shadow .2s,border-color .2s}.rv.in{opacity:1;transform:none}
+.rv.in.card:hover,.rv.in.proj:hover,.rv.in.pcard:hover{transform:translateY(-4px)}
+.btn:active{transform:scale(.97)}
+.hdr nav.open{animation:drop .25s both}
+.burger span{transition:transform .25s,opacity .2s}.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger[aria-expanded=true] span:nth-child(2){opacity:0}.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
